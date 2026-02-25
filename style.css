@@ -1,0 +1,67 @@
+#bgVideo {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+#loginPage, #messagePage, #contentPage {
+    text-align: center;
+}
+
+.images img {
+    width: 150px;
+    border-radius: 12px;
+    margin: 5px;
+}
+
+input {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    width: 200px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 10px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .images img {
+        width: 120px;
+    }
+
+    input {
+        width: 180px;
+    }
+
+    body {
+        padding: 10px;
+    }
+}

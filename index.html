@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Page</title>
+<link rel="stylesheet" href="style.css">
+<style>
+
+#bgVideo {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+/* شاشة الباسورد */
+#loginPage {
+    text-align: center;
+}
+
+input {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    width: 200px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 10px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+
+#message {
+    margin-top: 10px;
+}
+
+/* صفحة الرسالة */
+#secretPage {
+    display: none;
+    text-align: center;
+}
+
+/* الصور */
+.images {
+    margin-top: 20px;
+}
+
+.images img {
+    width: 150px;
+    border-radius: 12px;
+    margin: 5px;
+}
+
+/* الأغاني */
+audio {
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- الفيديو -->
+<video autoplay muted loop id="bgVideo">
+    <source src="bg.mp4" type="video/mp4">
+</video>
+
+<!-- شاشة الباسورد -->
+<div id="loginPage">
+    <h2>🔐❤️ اكتبي الباسورد ينور عيني</h2>
+    <input type="password" id="password" placeholder="الباسورد">
+    <br>
+    <button onclick="checkPassword()">دخول</button>
+    <p id="message"></p>
+</div>
+
+<!-- صفحة الرسالة -->
+<div id="secretPage">
+    <h2> ❤️ الي سمو الملكه نور عيني وحبيب ايامي وعشره عمري</h2>
+    <p>
+        انتي أحلى حاجة حصلتلي 
+        وجودك في حياتي بيخلّي كل يوم أجمل 
+        وديما هتفضلي نور عيني وكل دنيتي واجمل ما رات عليني ❤️
+    </p>
+
+    <!-- الصور الأولى -->
+    <div class="images">
+        <img src="photo1.jpg" alt="صورتنا">
+        <img src="photo2.jpg" alt="صورتنا">
+    </div>
+
+    <!-- الأغنية الأولى -->
+    <audio controls autoplay loop>
+        <source src="song.mp3" type="audio/mpeg">
+        متصفحك لا يدعم الصوت.
+    </audio>
+
+    <hr>
+
+    <h2>❤️ بنتي ونور عيني وكل دنيتي دلوعتي الصغيره تزعلك الدنيا واصالحك انا حقك عليا يست الكل ❤️</h2>
+
+    <!-- الصور الإضافية -->
+    <div class="images">
+        <img src="photo3.jpg" alt="صورتنا">
+        <img src="photo4.jpg" alt="صورتنا">
+    </div>
+
+    <!-- الأغنية الثانية -->
+    <audio controls autoplay loop>
+        <source src="song2.mp3" type="audio/mpeg">
+        متصفحك لا يدعم الصوت.
+    </audio>
+</div>
+
+<script>
+function checkPassword() {
+    var correctPassword = "2192004";
+    var entered = document.getElementById("password").value;
+
+    if (entered === correctPassword) {
+        document.getElementById("loginPage").classList.add("hidden");
+
+        setTimeout(function() {
+            document.getElementById("secretPage").style.display = "block";
+        }, 300);
+
+    } else {
+        document.getElementById("message").innerText = "الباسورد غلط 😅";
+    }
+}
+</script>
+
+</body>
+</html>
